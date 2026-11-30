@@ -4,7 +4,7 @@
 
 - 修复语法高亮把代码包在 `<code><span>` 中时跳过失效的问题：代码与 diff 中的标识符不再被误译。
 - 原生 `<select>` 下拉选项现在也会翻译（`value` 保持不变）。
-- 新增 300+ 条界面术语：Issue / PR / Release、提交对比、分支表格、文件树、Actions 运行、Security、设置页、Marketplace 分类、错误提示等。
+- 新增 260+ 条界面术语：Issue / PR / Release、提交对比、分支表格、文件树、Actions 运行、Security、设置页、Marketplace 分类、错误提示等。
 - 新增「N 个表情 / N 人回应 / Copy full SHA / Lines changed / 工作流运行 / 自动刷新」等结构化规则。
 - 新增漏译审计脚本 `scripts/audit-untranslated.mjs`。
 - 测试增至 36 项。
