@@ -46,6 +46,7 @@
     topic: '个主题', topics: '个主题',
     project: '个项目', projects: '个项目',
     package: '个软件包', packages: '个软件包',
+    item: '项', items: '项',
     star: '个星标', stars: '个星标',
     fork: '个复刻', forks: '个复刻',
     watcher: '位关注者', watchers: '位关注者',
