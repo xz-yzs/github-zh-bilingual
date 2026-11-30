@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GitHub 中英助手</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <div class="logo" aria-hidden="true">中</div>
+        <div class="titles">
+          <h1>GitHub 中英助手</h1>
+          <p>原文 · 中文 · 中英对照</p>
+        </div>
+      </header>
+
+      <div class="mode-switch" role="group" aria-label="显示模式">
+        <button type="button" data-mode="en">原文</button>
+        <button type="button" data-mode="zh">中文</button>
+        <button type="button" data-mode="bi">对照</button>
+      </div>
+
+      <div class="engine">
+        <div class="engine-text">
+          <span class="engine-label">翻译引擎</span>
+          <strong id="engine-name">离线词典</strong>
+          <small id="engine-desc">界面术语精准翻译，零联网</small>
+        </div>
+        <button type="button" id="open-settings" class="settings">设置</button>
+      </div>
+
+      <label class="switch">
+        <span class="switch-copy">
+          <strong>翻译正文内容</strong>
+          <small>README、议题、评论</small>
+        </span>
+        <input type="checkbox" id="translate-content" />
+        <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+      </label>
+
+      <footer>
+        <span><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd> 随时切换</span>
+      </footer>
+    </div>
+
+    <script src="../core/settings.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>设置 · GitHub 中英助手</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div class="logo" aria-hidden="true">中</div>
+        <div class="hero-text">
+          <h1>GitHub 中英助手</h1>
+          <p>原文、中文、中英对照，一键切换。只换文字，不动页面结构。</p>
+        </div>
+        <span class="version">v1.0.0</span>
+      </header>
+
+      <main>
+        <section class="card" aria-labelledby="mode-title">
+          <div class="card-head">
+            <h2 id="mode-title">显示模式</h2>
+            <span class="eyebrow">随时切换</span>
+          </div>
+          <div class="mode-grid" id="mode-grid">
+            <label class="mode-card" data-mode="en">
+              <input type="radio" name="mode" value="en" />
+              <span class="mode-glyph">EN</span>
+              <span class="mode-copy">
+                <strong>原文</strong>
+                <small>完全还原英文，不做任何翻译</small>
+              </span>
+            </label>
+            <label class="mode-card" data-mode="zh">
+              <input type="radio" name="mode" value="zh" />
+              <span class="mode-glyph">中</span>
+              <span class="mode-copy">
+                <strong>中文</strong>
+                <small>界面与正文显示中文，阅读最省力</small>
+              </span>
+            </label>
+            <label class="mode-card" data-mode="bi">
+              <input type="radio" name="mode" value="bi" />
+              <span class="mode-glyph">中·EN</span>
+              <span class="mode-copy">
+                <strong>中英对照</strong>
+                <small>正文保留英文原文，术语与按钮保持中文</small>
+              </span>
+            </label>
+          </div>
+          <p class="hint">
+            页面右下角的悬浮按钮可随时切换；也可以按
+            <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd> 循环切换。
+          </p>
+        </section>
+
+        <section class="card" aria-labelledby="engine-title">
+          <div class="card-head">
+            <h2 id="engine-title">翻译引擎</h2>
+            <span class="eyebrow">默认零联网</span>
+          </div>
+          <p class="lead">
+            界面术语由内置词典精准翻译，不联网、不会误译。要翻译 README、议题正文、评论等长文本，再选择下面的机器翻译引擎。
+          </p>
+
+          <div class="field">
+            <label for="provider">机器翻译引擎</label>
+            <select id="provider">
+              <option value="offline">离线词典（推荐，零联网）</option>
+              <option value="google">Google 翻译（免费，需能访问 Google）</option>
+              <option value="deepl">DeepL（需要 API Key）</option>
+              <option value="azure">Azure Translator（需要密钥）</option>
+              <option value="openai">OpenAI 兼容接口 / DeepSeek（需要 API Key）</option>
+            </select>
+          </div>
+
+          <div class="provider-fields" id="fields-google" hidden>
+            <p class="notice">
+              使用 Google 的公开翻译接口，不需要密钥。该接口在部分网络环境下不可用，失败时会自动保留英文原文。
+            </p>
+          </div>
+
+          <div class="provider-fields" id="fields-deepl" hidden>
+            <div class="field">
+              <label for="deepl-plan">账号类型</label>
+              <select id="deepl-plan">
+                <option value="free">DeepL API Free</option>
+                <option value="pro">DeepL API Pro</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="api-key-deepl">DeepL API Key</label>
+              <div class="secret">
+                <input id="api-key-deepl" type="password" autocomplete="off" spellcheck="false" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx:fx" />
+                <button type="button" class="ghost" data-toggle="api-key-deepl">显示</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="provider-fields" id="fields-azure" hidden>
+            <div class="field">
+              <label for="azure-region">区域（Region）</label>
+              <input id="azure-region" type="text" autocomplete="off" spellcheck="false" placeholder="例如 eastasia；多服务资源可留空" />
+            </div>
+            <div class="field">
+              <label for="api-key-azure">Azure 翻译密钥</label>
+              <div class="secret">
+                <input id="api-key-azure" type="password" autocomplete="off" spellcheck="false" placeholder="Ocp-Apim-Subscription-Key" />
+                <button type="button" class="ghost" data-toggle="api-key-azure">显示</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="provider-fields" id="fields-openai" hidden>
+            <div class="field">
+              <label for="openai-base">接口地址</label>
+              <input id="openai-base" type="url" autocomplete="off" spellcheck="false" placeholder="https://api.openai.com/v1" />
+              <small>填写到 <code>/v1</code> 为止；DeepSeek 使用 <code>https://api.deepseek.com</code>。</small>
+            </div>
+            <div class="field">
+              <label for="openai-model">模型</label>
+              <input id="openai-model" type="text" autocomplete="off" spellcheck="false" placeholder="gpt-4o-mini" />
+            </div>
+            <div class="field">
+              <label for="api-key-openai">API Key</label>
+              <div class="secret">
+                <input id="api-key-openai" type="password" autocomplete="off" spellcheck="false" placeholder="sk-..." />
+                <button type="button" class="ghost" data-toggle="api-key-openai">显示</button>
+              </div>
+            </div>
+          </div>
+
+          <label class="switch">
+            <input id="translate-content" type="checkbox" />
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+            <span class="switch-copy">
+              <strong>翻译正文内容</strong>
+              <small>README、议题标题与正文、评论、提交说明。关闭后只翻译界面术语。</small>
+            </span>
+          </label>
+
+          <div class="actions">
+            <button type="button" id="save" class="primary">保存设置</button>
+            <button type="button" id="test" class="secondary">测试连接</button>
+            <span id="status" class="status" role="status" aria-live="polite"></span>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="privacy-title">
+          <div class="card-head">
+            <h2 id="privacy-title">隐私</h2>
+            <span class="eyebrow">默认不联网</span>
+          </div>
+          <ul class="privacy-list">
+            <li>选择「离线词典」时，扩展不发送任何页面内容。</li>
+            <li>启用机器翻译后，只会发送需要翻译的可见文本；不会发送账号、Cookie 或整页 HTML。</li>
+            <li>API Key 只保存在本机浏览器存储中，不会同步到其他设备。</li>
+            <li>译文缓存在本地，可随时在下方清除。</li>
+          </ul>
+        </section>
+
+        <section class="card" aria-labelledby="maint-title">
+          <div class="card-head">
+            <h2 id="maint-title">维护</h2>
+            <span class="eyebrow">本地数据</span>
+          </div>
+          <div class="maintenance">
+            <button type="button" id="clear-cache" class="secondary">清除翻译缓存</button>
+            <span id="cache-info" class="muted">正在读取缓存…</span>
+          </div>
+          <p class="hint">
+            安装方式：打开 <code>edge://extensions</code>，开启「开发人员模式」，点击「加载解压缩的扩展」，选择本项目文件夹。
+          </p>
+        </section>
+      </main>
+
+      <footer>
+        <span>GitHub 中英助手 · MIT License</span>
+        <a href="https://github.com/xz-yzs/github-zh-bilingual" target="_blank" rel="noopener noreferrer">项目仓库</a>
+      </footer>
+    </div>
+
+    <script src="../core/settings.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

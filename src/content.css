@@ -1,0 +1,21 @@
+/* 页面级样式：只作用于扩展自己的悬浮控件，绝不改 GitHub 的布局 */
+#ghzb-host {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2147483646;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: auto;
+  height: auto;
+  line-height: 1;
+  direction: ltr;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+@media print {
+  #ghzb-host {
+    display: none !important;
+  }
+}
