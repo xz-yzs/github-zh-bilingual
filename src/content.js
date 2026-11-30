@@ -216,7 +216,7 @@
     pill.appendChild(divider);
     pill.appendChild(gear);
     shadow.appendChild(pill);
-    document.body.appendChild(host);
+    (document.documentElement || document.body).appendChild(host);
 
     return { host, shadow, buttons, dot, brand };
   }
@@ -284,7 +284,9 @@
     const refresh = () => {
       if (!engine) return;
       setTimeout(() => {
-        if (!ui.host.isConnected && document.body) document.body.appendChild(ui.host);
+        if (!ui.host.isConnected && document.documentElement) {
+          document.documentElement.appendChild(ui.host);
+        }
         engine.refresh();
       }, 260);
     };

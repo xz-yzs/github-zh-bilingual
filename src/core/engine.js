@@ -59,6 +59,7 @@
       this.flushTimer = null;
       this.inflight = 0;
       this.observer = null;
+      this.observedRoot = null;
       this.destroyed = false;
     }
 
@@ -76,14 +77,21 @@
       if (this.scanTimer) clearTimeout(this.scanTimer);
       if (this.flushTimer) clearTimeout(this.flushTimer);
       this.observer = null;
+      this.observedRoot = null;
       this.scanTimer = null;
       this.flushTimer = null;
     }
 
     observe() {
-      if (this.destroyed || typeof MutationObserver === 'undefined' || !document.body) return;
+      if (this.destroyed || typeof MutationObserver === 'undefined') return;
+      // 监听 documentElement：GitHub Turbo 可能替换整个 body，监听 body 会失效。
+      const root = document.documentElement;
+      if (!root) return;
+      if (this.observer && this.observedRoot === root) return;
+      if (this.observer) this.observer.disconnect();
       this.observer = new MutationObserver((mutations) => this.handleMutations(mutations));
-      this.observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+      this.observer.observe(root, { childList: true, subtree: true, characterData: true });
+      this.observedRoot = root;
     }
 
     /* ── 模式 ─────────────────────────────────────────────────────── */
@@ -96,6 +104,7 @@
         this.onStatus({ state: 'idle' });
         return;
       }
+      this.observe();
       this.scan(document.body);
       this.refreshRecords();
       this.scheduleFlush();
@@ -135,6 +144,7 @@
         this.restoreAll();
         return;
       }
+      this.observe();
       this.scan(document.body);
       this.refreshRecords();
       this.scheduleFlush();

@@ -198,3 +198,27 @@ test('不重复翻译已经是中文的内容', () => {
   engine.destroy();
   teardown(dom);
 });
+
+test('GitHub Turbo 替换整个 body 后仍会继续翻译', async () => {
+  const dom = boot('<div id="root"><nav id="nav"><a>Code</a></nav></div>');
+  const settings = { mode: 'zh', provider: 'offline', translateContent: false };
+  const { engine } = makeEngine(settings);
+  engine.start();
+  assert.equal(document.querySelector('nav a').textContent, '代码');
+
+  const newBody = document.createElement('body');
+  newBody.innerHTML = '<nav id="nav2"><a id="first">Issues</a></nav>';
+  document.documentElement.replaceChild(newBody, document.body);
+
+  await delay(450);
+  assert.equal(document.getElementById('first').textContent, '议题');
+
+  const extra = document.createElement('a');
+  extra.textContent = 'Settings';
+  document.getElementById('nav2').appendChild(extra);
+  await delay(320);
+  assert.equal(extra.textContent, '设置');
+
+  engine.destroy();
+  teardown(dom);
+});
