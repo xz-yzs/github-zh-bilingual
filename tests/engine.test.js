@@ -9,13 +9,15 @@ const FIXTURE = `
   <article class="markdown-body">
     <h1>Getting started</h1>
     <p id="para">This is a <code>main</code> branch.</p>
-    <pre><code>Issues</code></pre>
+    <pre><code><span class="pl-smi">Issues</span></code></pre>
+    <table><tbody><tr class="diff-line-row"><td class="diff-text-cell"><code class="diff-text"><span class="pl-smi">Settings</span></code></td></tr></tbody></table>
     <p id="count">3 commits</p>
     <p id="colon">Settings:</p>
   </article>
   <button id="merge" type="button">Merge pull request</button>
   <a id="copy" href="https://example.com" title="Copy" aria-label="Copy">icon</a>
   <input id="q" placeholder="Search or jump to..." />
+  <select id="sort"><option>Newest</option><option>Oldest</option></select>
   <span class="user-mention">@octocat</span>
   <span class="branch-name">main</span>
   <span class="react-directory-filename-column">Issues</span>
@@ -49,10 +51,14 @@ test('中文模式：翻译界面与规则文本，正文保持原文，结构�
   assert.equal(document.getElementById('colon').textContent, '设置：');
   assert.equal(document.getElementById('para').textContent, 'This is a main branch.');
   assert.equal(root.querySelector('pre code').textContent, 'Issues');
+  assert.equal(root.querySelector('.diff-text').textContent, 'Settings');
   assert.equal(root.querySelector('.react-directory-filename-column').textContent, 'Issues');
   assert.equal(root.querySelector('.user-mention').textContent, '@octocat');
   assert.equal(root.querySelector('.branch-name').textContent, 'main');
   assert.equal(document.getElementById('q').placeholder, '搜索或跳转…');
+  const options = document.getElementById('sort').querySelectorAll('option');
+  assert.equal(options[0].textContent, '最新');
+  assert.equal(options[1].textContent, '最早');
   assert.equal(document.getElementById('copy').title, '复制');
   assert.equal(document.getElementById('copy').getAttribute('aria-label'), '复制');
   assert.equal(structure(root), beforeStructure, 'DOM 结构必须保持不变');

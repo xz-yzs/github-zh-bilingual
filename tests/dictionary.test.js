@@ -8,6 +8,8 @@ const LATIN_ONLY_OK = new Set([
   'API',
   'Codespaces',
   'Copilot',
+  'Dependabot',
+  'IDE',
   'LDAP',
   'Pages',
   'SAML',

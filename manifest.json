@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "GitHub 中英助手",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "GitHub 网页中英双语：一键切换原文 / 中文 / 中英对照，精准翻译且不破坏页面格式。",
   "icons": {
     "16": "src/icons/icon16.png",
@@ -26,7 +26,9 @@
   "background": {
     "service_worker": "src/background.js"
   },
-  "permissions": ["storage"],
+  "permissions": [
+    "storage"
+  ],
   "host_permissions": [
     "https://translate.googleapis.com/*",
     "https://api-free.deepl.com/*",
@@ -35,10 +37,14 @@
     "https://api.openai.com/*",
     "https://api.deepseek.com/*"
   ],
-  "optional_host_permissions": ["https://*/*"],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
   "content_scripts": [
     {
-      "matches": ["https://github.com/*"],
+      "matches": [
+        "https://github.com/*"
+      ],
       "js": [
         "src/core/settings.js",
         "src/core/dictionary.js",
@@ -48,7 +54,9 @@
         "src/core/engine.js",
         "src/content.js"
       ],
-      "css": ["src/content.css"],
+      "css": [
+        "src/content.css"
+      ],
       "run_at": "document_idle"
     }
   ],

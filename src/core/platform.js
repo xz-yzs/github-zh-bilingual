@@ -6,9 +6,13 @@
 
   const SKIP_TAGS = new Set([
     'SCRIPT', 'STYLE', 'NOSCRIPT', 'TITLE', 'CODE', 'PRE', 'KBD', 'SAMP', 'TEXTAREA', 'INPUT',
-    'SELECT', 'OPTION', 'SVG', 'MATH', 'CANVAS', 'IFRAME', 'VIDEO', 'AUDIO', 'OBJECT',
+    'SVG', 'MATH', 'CANVAS', 'IFRAME', 'VIDEO', 'AUDIO', 'OBJECT',
     'EMBED', 'TEMPLATE'
   ]);
+
+  const SKIP_TAG_SELECTOR = Array.from(SKIP_TAGS)
+    .map((tag) => tag.toLowerCase())
+    .join(', ');
 
   // 代码、标识符、用户名、分支名、文件名、标签名等：翻译会破坏含义或格式。
   const SKIP_SELECTOR = [
@@ -26,6 +30,11 @@
     '.js-file-line',
     '.blob-num',
     '.diff-table',
+    '.diff-line-row',
+    '.diff-text',
+    '.diff-text-cell',
+    '.react-code-line',
+    '.prism-code',
     '.highlight',
     '.CodeMirror',
     '.cm-editor',
@@ -111,7 +120,8 @@
 
   function isSkipped(el) {
     if (!el || el.nodeType !== 1) return true;
-    if (SKIP_TAGS.has(el.tagName)) return true;
+    // 必须检查祖先：语法高亮会把代码包在 <code><span>…</span></code> 里。
+    if (el.closest(SKIP_TAG_SELECTOR)) return true;
     return Boolean(el.closest(SKIP_SELECTOR));
   }
 

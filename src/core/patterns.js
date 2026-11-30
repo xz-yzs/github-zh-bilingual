@@ -47,6 +47,7 @@
     project: '个项目', projects: '个项目',
     package: '个软件包', packages: '个软件包',
     item: '项', items: '项',
+    'workflow run': '次工作流运行', 'workflow runs': '次工作流运行',
     star: '个星标', stars: '个星标',
     fork: '个复刻', forks: '个复刻',
     watcher: '位关注者', watchers: '位关注者',
@@ -56,7 +57,7 @@
   };
 
   const COUNT_RE = new RegExp(
-    '^([\\d,.]+[kKmM]?)\\s+(' +
+    '^([\\d,.]+[kKmM]?\\+?)\\s+(' +
       Object.keys(COUNT_NOUNS)
         .sort((a, b) => b.length - a.length)
         .map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
@@ -174,6 +175,118 @@
       const m = /^(\d+)\s+commits?\s+to\s+(.+)$/i.exec(text);
       if (!m) return null;
       return m[1] + ' 次提交到 ' + m[2];
+    },
+
+    // wants to merge 1 commit into
+    function (text) {
+      const m = /^wants to merge\s+(\d+)\s+commits?\s+into$/i.exec(text);
+      if (!m) return null;
+      return '想要将 ' + m[1] + ' 个提交合并到';
+    },
+
+    // 5 reactions / 1 reaction
+    function (text) {
+      const m = /^(\d+|an?)\s+reactions?$/i.exec(text);
+      if (!m) return null;
+      return (m[1].toLowerCase() === 'a' || m[1].toLowerCase() === 'an' ? '1' : m[1]) + ' 个表情';
+    },
+
+    // 36 people reacted
+    function (text) {
+      const m = /^(\d+)\s+people reacted$/i.exec(text);
+      if (!m) return null;
+      return m[1] + ' 人回应';
+    },
+
+    // dec reacted with eyes emoji
+    function (text) {
+      const m = /^(.+?)\s+reacted with\s+(.+?)\s+emoji$/i.exec(text);
+      if (!m) return null;
+      return m[1] + ' 用 ' + m[2] + ' 表情回应';
+    },
+
+    // 2 approvals
+    function (text) {
+      const m = /^(\d+)\s+approvals?$/i.exec(text);
+      if (!m) return null;
+      return m[1] + ' 个批准';
+    },
+
+    // 4 participants
+    function (text) {
+      const m = /^(\d+)\s+participants$/i.exec(text);
+      if (!m) return null;
+      return m[1] + ' 位参与者';
+    },
+
+    // ntrogh approved these changes
+    function (text) {
+      const m = /^(.+?)\s+approved these changes$/i.exec(text);
+      if (!m) return null;
+      return m[1] + ' 批准了这些更改';
+    },
+
+    // 5 files changed
+    function (text) {
+      const m = /^([\d,]+)\s+files? changed$/i.exec(text);
+      if (!m) return null;
+      return m[1] + ' 个文件更改';
+    },
+
+    // 4 additions / 2 deletions
+    function (text) {
+      const m = /^([\d,]+)\s+(additions?|deletions?)$/i.exec(text);
+      if (!m) return null;
+      return m[1] + ' 行' + (/^add/i.test(m[2]) ? '新增' : '删除');
+    },
+
+    // Lines changed: 4 additions & 0 deletions
+    function (text) {
+      const m = /^Lines changed:\s*([\d,]+)\s+additions?\s*&\s*([\d,]+)\s+deletions?$/i.exec(text);
+      if (!m) return null;
+      return '更改的行：' + m[1] + ' 行新增，' + m[2] + ' 行删除';
+    },
+
+    // Copy full SHA for c27f152
+    function (text) {
+      const m = /^Copy full SHA for\s+(.+)$/i.exec(text);
+      if (!m) return null;
+      return '复制 ' + m[1] + ' 的完整 SHA';
+    },
+
+    // Insights: microsoft/vscode
+    function (text) {
+      const m = /^Insights:\s*(.+)$/i.exec(text);
+      if (!m) return null;
+      return '洞察：' + m[1];
+    },
+
+    // 7.4M results
+    function (text) {
+      const m = /^([\d,.]+[kKmM]?)\s+results$/i.exec(text);
+      if (!m) return null;
+      return m[1] + ' 个结果';
+    },
+
+    // Auto-refresh: 30s
+    function (text) {
+      const m = /^Auto-refresh:\s*(\d+)\s*s$/i.exec(text);
+      if (!m) return null;
+      return '自动刷新：' + m[1] + ' 秒';
+    },
+
+    // More actions for workflow run 61300
+    function (text) {
+      const m = /^More actions for workflow run\s+(.+)$/i.exec(text);
+      if (!m) return null;
+      return '工作流运行 ' + m[1] + ' 的更多操作';
+    },
+
+    // to main since this release
+    function (text) {
+      const m = /^to\s+(.+)\s+since this release$/i.exec(text);
+      if (!m) return null;
+      return '自此次发行版以来对 ' + m[1] + ' 的更改';
     },
 
     // Showing 1-10 of 52
