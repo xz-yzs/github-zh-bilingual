@@ -191,10 +191,18 @@
     gear.className = 'gear';
     gear.title = '打开设置';
     gear.setAttribute('aria-label', '打开 GitHub 中英助手设置');
-    gear.innerHTML =
-      '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">' +
-      '<path d="M8 0a1 1 0 0 1 .97.757l.163.75a6.002 6.002 0 0 1 1.276.737l.71-.294a1 1 0 0 1 1.244.348l1 1.5a1 1 0 0 1-.126 1.248l-.52.52c.12.422.2.86.238 1.31l.621.37a1 1 0 0 1 .499.863v1.5a1 1 0 0 1-.499.863l-.62.37a6.02 6.02 0 0 1-.24 1.31l.521.52a1 1 0 0 1 .126 1.248l-1 1.5a1 1 0 0 1-1.244.348l-.71-.294a6.002 6.002 0 0 1-1.276.737l-.163.75A1 1 0 0 1 8 16H7a1 1 0 0 1-.97-.757l-.163-.75a6.002 6.002 0 0 1-1.276-.737l-.71.294a1 1 0 0 1-1.244-.348l-1-1.5a1 1 0 0 1 .126-1.248l.52-.52a6.02 6.02 0 0 1-.238-1.31l-.621-.37A1 1 0 0 1 1 7.891v-1.5a1 1 0 0 1 .499-.863l.62-.37a6.02 6.02 0 0 1 .24-1.31l-.521-.52A1 1 0 0 1 1.712 2.08l1-1.5a1 1 0 0 1 1.244-.348l.71.294A6.002 6.002 0 0 1 5.867.789l.163-.75A1 1 0 0 1 7 0h1Zm.5 5.25a2.75 2.75 0 1 0 0 5.5 2.75 2.75 0 0 0 0-5.5Z"/>' +
-      '</svg>';
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const gearIcon = document.createElementNS(SVG_NS, 'svg');
+    gearIcon.setAttribute('viewBox', '0 0 16 16');
+    gearIcon.setAttribute('fill', 'currentColor');
+    gearIcon.setAttribute('aria-hidden', 'true');
+    const gearPath = document.createElementNS(SVG_NS, 'path');
+    gearPath.setAttribute(
+      'd',
+      'M8 0a1 1 0 0 1 .97.757l.163.75a6.002 6.002 0 0 1 1.276.737l.71-.294a1 1 0 0 1 1.244.348l1 1.5a1 1 0 0 1-.126 1.248l-.52.52c.12.422.2.86.238 1.31l.621.37a1 1 0 0 1 .499.863v1.5a1 1 0 0 1-.499.863l-.62.37a6.02 6.02 0 0 1-.24 1.31l.521.52a1 1 0 0 1 .126 1.248l-1 1.5a1 1 0 0 1-1.244.348l-.71-.294a6.002 6.002 0 0 1-1.276.737l-.163.75A1 1 0 0 1 8 16H7a1 1 0 0 1-.97-.757l-.163-.75a6.002 6.002 0 0 1-1.276-.737l-.71.294a1 1 0 0 1-1.244-.348l-1-1.5a1 1 0 0 1 .126-1.248l.52-.52a6.02 6.02 0 0 1-.238-1.31l-.621-.37A1 1 0 0 1 1 7.891v-1.5a1 1 0 0 1 .499-.863l.62-.37a6.02 6.02 0 0 1 .24-1.31l-.521-.52A1 1 0 0 1 1.712 2.08l1-1.5a1 1 0 0 1 1.244-.348l.71.294A6.002 6.002 0 0 1 5.867.789l.163-.75A1 1 0 0 1 7 0h1Zm.5 5.25a2.75 2.75 0 1 0 0 5.5 2.75 2.75 0 0 0 0-5.5Z'
+    );
+    gearIcon.appendChild(gearPath);
+    gear.appendChild(gearIcon);
     gear.addEventListener('click', () => {
       try {
         chrome.runtime.openOptionsPage();
@@ -239,7 +247,7 @@
     settings = Object.assign({}, settings, { mode: S.normalizeMode(mode) });
     updateModeButtons(settings.mode);
     if (engine) engine.applyMode(settings.mode);
-    setStatus('idle');
+    setStatus(settings.provider === 'offline' ? 'idle' : 'ready');
     try {
       await S.setMode(settings.mode);
     } catch (err) {

@@ -1,6 +1,6 @@
 /**
  * 共享设置层：内容脚本、弹出页、选项页共用。
- * 非敏感设置存 chrome.storage.sync，API Key 只存 chrome.storage.local。
+ * 非敏感设置存 chrome.storage.sync；各引擎的 API Key 只存 chrome.storage.local。
  */
 (function (root) {
   'use strict';
@@ -9,6 +9,7 @@
   const LOCAL_KEY = 'ghzb:local';
   const MODES = ['en', 'zh', 'bi'];
   const PROVIDERS = ['offline', 'google', 'deepl', 'azure', 'openai'];
+  const SECRET_PROVIDERS = ['deepl', 'azure', 'openai'];
 
   const DEFAULTS = {
     mode: 'zh',
@@ -29,18 +30,37 @@
     return PROVIDERS.indexOf(provider) >= 0 ? provider : DEFAULTS.provider;
   }
 
+  function normalizeKeys(raw) {
+    const input = raw && typeof raw === 'object' ? raw : {};
+    return {
+      deepl: String(input.deepl || '').trim(),
+      azure: String(input.azure || '').trim(),
+      openai: String(input.openai || '').trim()
+    };
+  }
+
   function normalize(input) {
     const s = input || {};
+    const provider = normalizeProvider(s.provider);
+    const keys = normalizeKeys(s.keys);
+
+    // 兼容旧版本单一 apiKey 字段。
+    const legacyKey = String(s.apiKey || '').trim();
+    if (legacyKey && SECRET_PROVIDERS.indexOf(provider) >= 0 && !keys[provider]) {
+      keys[provider] = legacyKey;
+    }
+
     return {
       mode: normalizeMode(s.mode),
-      provider: normalizeProvider(s.provider),
+      provider,
       translateContent: s.translateContent !== false,
       targetLang: 'zh-CN',
       openaiBaseUrl: String(s.openaiBaseUrl || DEFAULTS.openaiBaseUrl).replace(/\/+$/, ''),
       openaiModel: String(s.openaiModel || DEFAULTS.openaiModel).trim(),
       deeplPlan: s.deeplPlan === 'pro' ? 'pro' : 'free',
       azureRegion: String(s.azureRegion || '').trim(),
-      apiKey: String(s.apiKey || '').trim()
+      keys,
+      apiKey: SECRET_PROVIDERS.indexOf(provider) >= 0 ? keys[provider] : ''
     };
   }
 
@@ -59,11 +79,20 @@
   async function save(patch) {
     const current = await load();
     const next = normalize(Object.assign({}, current, patch));
-    const { apiKey, ...syncPart } = next;
-    const localPart = apiKey ? { apiKey } : {};
     if (!hasChromeStorage()) return next;
+
+    const syncPart = {
+      mode: next.mode,
+      provider: next.provider,
+      translateContent: next.translateContent,
+      targetLang: next.targetLang,
+      openaiBaseUrl: next.openaiBaseUrl,
+      openaiModel: next.openaiModel,
+      deeplPlan: next.deeplPlan,
+      azureRegion: next.azureRegion
+    };
     await chrome.storage.sync.set({ [SYNC_KEY]: syncPart });
-    await chrome.storage.local.set({ [LOCAL_KEY]: localPart });
+    await chrome.storage.local.set({ [LOCAL_KEY]: { keys: next.keys } });
     return next;
   }
 
@@ -90,6 +119,7 @@
     normalize,
     normalizeMode,
     normalizeProvider,
+    normalizeKeys,
     nextMode,
     load,
     save,

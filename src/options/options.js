@@ -70,22 +70,27 @@
     $('openai-base').value = next.openaiBaseUrl;
     $('openai-model').value = next.openaiModel;
 
-    for (const key of Object.keys(keyInputs)) {
-      keyInputs[key].value = next.apiKey;
-    }
+    keyInputs.deepl.value = next.keys.deepl;
+    keyInputs.azure.value = next.keys.azure;
+    keyInputs.openai.value = next.keys.openai;
     updateFieldPanels();
   }
 
   function collect() {
     const provider = providerEl.value;
     const modeInput = document.querySelector('input[name="mode"]:checked');
-    let apiKey = settings.apiKey;
-    if (keyInputs[provider]) apiKey = keyInputs[provider].value.trim();
+    const keys = {
+      deepl: keyInputs.deepl.value.trim(),
+      azure: keyInputs.azure.value.trim(),
+      openai: keyInputs.openai.value.trim()
+    };
+    const apiKey = keys[provider] || '';
 
     return {
       mode: modeInput ? modeInput.value : 'zh',
       provider,
       translateContent: $('translate-content').checked,
+      keys,
       apiKey,
       deeplPlan: $('deepl-plan').value,
       azureRegion: $('azure-region').value.trim(),
