@@ -15,6 +15,10 @@
 
 ---
 
+## 文档
+
+- [技术设计文档](docs/TECHNICAL.md)：架构、翻译算法、存储与消息协议、隐私安全、测试与扩展指南。
+
 ## 为什么做这个扩展
 
 GitHub 的界面术语（Repository、Pull request、Issue、Fork、Rebase…）对中文用户并不总是直观，而浏览器整页翻译经常会：
@@ -118,6 +122,8 @@ Chrome 安装方式相同：`chrome://extensions` → 开发人员模式 → 加
 ```text
 github-zh-bilingual/
 ├── manifest.json              # MV3 清单
+├── docs/
+│   └── TECHNICAL.md           # 技术设计文档
 ├── src/
 │   ├── background.js          # Service Worker：翻译调度、缓存、快捷键
 │   ├── providers.js           # Google / DeepL / Azure / OpenAI 适配
